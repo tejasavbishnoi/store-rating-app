@@ -13,6 +13,10 @@ Users rate stores from 1 to 5 · Store owners track their reputation · Admins m
 ![JWT](https://img.shields.io/badge/Auth-JWT-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+### 🔗 [Live demo → storerate-8wq5.onrender.com](https://storerate-8wq5.onrender.com)
+
+Log in with one click using the demo buttons (Admin, Store Owner, User). The free server sleeps when idle, so the first load can take about 50 seconds.
+
 ![Admin dashboard](docs/screenshots/admin-dashboard-v2.png)
 
 </div>
