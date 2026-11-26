@@ -8,7 +8,7 @@ export default defineConfig({
     // In development, /api calls are proxied to the Express server,
     // so no CORS setup or VITE_API_URL is needed locally.
     proxy: {
-      '/api': 'http://localhost:5000',
+      '/api': 'http://localhost:5001',
     },
   },
 });

@@ -137,11 +137,13 @@ npm run db:setup           # runs schema.sql, then seeds demo data
 ### 5. Run the app (two terminals)
 
 ```bash
-npm run dev:server         # API → http://localhost:5000/api
+npm run dev:server         # API → http://localhost:5001/api
 npm run dev:client         # UI  → http://localhost:5173
 ```
 
 The Vite dev server proxies `/api` to the Express server, so no extra configuration is needed.
+
+> **macOS note:** the API uses port **5001** because macOS reserves port 5000 for AirPlay Receiver.
 
 ## Demo accounts
 

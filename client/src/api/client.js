@@ -30,6 +30,9 @@ export function getErrorMessage(error, fallback = 'Something went wrong') {
   if (error?.response?.data?.message) return error.response.data.message;
   if (error?.code === 'ECONNABORTED') return 'The server took too long to respond';
   if (error?.request && !error.response) return 'Cannot reach the server. Is the API running?';
+  if (error?.response?.status >= 500 || error?.response?.status === 403) {
+    return 'The API server is not responding. Make sure it is running (npm run dev:server).';
+  }
   return fallback;
 }
 
