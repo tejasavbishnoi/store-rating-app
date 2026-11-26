@@ -66,6 +66,9 @@ Users rate stores from 1 to 5 · Store owners track their reputation · Admins m
 The forms give live feedback: character counters, a password-rules checklist, and inline error messages, including errors returned by the API (for example "email already registered").
 
 ### ✨ Extras
+- **A distinct visual identity**: every store gets a striped shop awning and monogram in its own colour, shown on store cards, in admin lists and on the owner's storefront header
+- Shoppers can switch between a **card grid** (with a sort menu) and a **sortable table**
+- The admin overview shows live **top-rated stores** and **newest accounts**, and the owner dashboard shows a **1–5★ breakdown**
 - Server-side **sorting, filtering and pagination** on every table
 - Responsive UI: tables turn into **cards on mobile**
 - Loading skeletons, empty states, toasts, a 404 page and accessible modals (Esc to close, focus handling)
@@ -77,21 +80,21 @@ The forms give live feedback: character counters, a password-rules checklist, an
 
 | Layer     | Tech |
 | --------- | ---- |
-| Frontend  | React 18, Vite, React Router 6, Axios, react-hot-toast, plain CSS (custom design system) |
+| Frontend  | React 18, Vite, React Router 6, Axios, react-hot-toast, hand-written CSS design system (Bricolage Grotesque + Figtree) |
 | Backend   | Node.js, Express 4, `pg` (raw parameterized SQL), JSON Web Tokens, bcryptjs, helmet, express-rate-limit |
 | Database  | PostgreSQL (enum type, check constraints, unique indexes, foreign keys, triggers) |
 
 ## Screenshots
 
-| Login (one-click demo accounts) | User — browse & rate stores |
+| Login (one-click demo accounts) | Shopper — browse & rate stores |
 | --- | --- |
 | ![Login](docs/screenshots/login.png) | ![User stores](docs/screenshots/user-stores.png) |
-| **Rating modal** | **Store owner dashboard** |
+| **Rating a store** | **Store owner dashboard** |
 | ![Rate](docs/screenshots/rate-modal.png) | ![Owner](docs/screenshots/owner-dashboard.png) |
-| **Admin — users (filtered by role, sorted by rating)** | **Admin — stores** |
+| **Admin — users (filter, sort, paginate)** | **Admin — stores** |
 | ![Users](docs/screenshots/admin-users.png) | ![Stores](docs/screenshots/admin-stores.png) |
-| **Admin — store owner details** | **Mobile — live sign-up validation** |
-| ![User detail](docs/screenshots/admin-user-detail.png) | <img src="docs/screenshots/signup-validation-mobile.png" width="300" alt="Mobile signup validation" /> |
+| **Admin — store owner details** | **Mobile** |
+| ![User detail](docs/screenshots/admin-user-detail.png) | <img src="docs/screenshots/mobile-stores.png" width="300" alt="Mobile store list" /> |
 
 ## Getting started
 

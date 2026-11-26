@@ -43,7 +43,7 @@ export default function Login() {
   };
 
   return (
-    <AuthLayout title="Log in" subtitle="One login for admins, store owners and shoppers.">
+    <AuthLayout title="Welcome back" subtitle="Log in to rate stores, track your shop or manage the platform.">
       <form className="form" onSubmit={handleSubmit} noValidate>
         {formError && <div className="alert alert--error">{formError}</div>}
         <FormField label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} onBlur={handleBlur} error={errors.email} />
@@ -58,7 +58,7 @@ export default function Login() {
       </p>
 
       <div className="demo">
-        <p className="demo__title">Demo accounts</p>
+        <p className="demo__title">Trying it out? Log in as a demo account</p>
         <div className="demo__list">
           {DEMO_ACCOUNTS.map((acc) => (
             <button key={acc.email} type="button" className="chip" onClick={() => setValues({ email: acc.email, password: acc.password })}>

@@ -7,7 +7,7 @@ import Pagination from '../../components/Pagination';
 import StarRating from '../../components/StarRating';
 import Icon from '../../components/Icon';
 import { RoleBadge } from '../../components/Feedback';
-import { formatRating } from '../../utils/format';
+import { formatRating, initials } from '../../utils/format';
 import FilterBar from './FilterBar';
 import AddUserModal from './AddUserModal';
 
@@ -28,7 +28,17 @@ const FILTERS = [
 ];
 
 const COLUMNS = [
-  { key: 'name', label: 'Name', sortable: true, render: (u) => <span className="cell-strong">{u.name}</span> },
+  {
+    key: 'name',
+    label: 'Name',
+    sortable: true,
+    render: (u) => (
+      <span className="name-cell">
+        <span className="avatar avatar--sm">{initials(u.name)}</span>
+        <span className="cell-strong">{u.name}</span>
+      </span>
+    ),
+  },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'address', label: 'Address', sortable: true, render: (u) => <span className="cell-clip" title={u.address}>{u.address}</span> },
   { key: 'role', label: 'Role', sortable: true, render: (u) => <RoleBadge role={u.role} /> },
@@ -61,7 +71,7 @@ export default function UsersPage() {
       <header className="page__header">
         <div>
           <h1>Users</h1>
-          <p className="muted">Every account on the platform. Click a row for details.</p>
+          <p className="page__sub">Every account on the platform. Select a row to see its details.</p>
         </div>
         <button type="button" className="btn btn--primary" onClick={() => setAdding(true)}>
           <Icon name="plus" size={16} /> Add user

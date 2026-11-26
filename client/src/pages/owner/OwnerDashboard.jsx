@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { ownerApi } from '../../api/endpoints';
 import { getErrorMessage } from '../../api/client';
 import DataTable from '../../components/DataTable';
-import { EmptyState, Spinner, StatCard } from '../../components/Feedback';
+import { EmptyState, Spinner } from '../../components/Feedback';
+import Awning from '../../components/Awning';
 import Icon from '../../components/Icon';
 import StarRating from '../../components/StarRating';
 import { formatDate, formatRating } from '../../utils/format';
@@ -61,29 +62,38 @@ export default function OwnerDashboard() {
 
   return (
     <div className="page">
-      <header className="page__header">
-        <div>
-          <p className="eyebrow">Your store</p>
-          <h1>{store.name}</h1>
-          <p className="muted">
-            <Icon name="mapPin" size={14} /> {store.address}
-          </p>
-        </div>
-      </header>
+      <section className="storefront">
+        <Awning id={store.id} name={store.name} size="lg" />
+        <div className="storefront__body">
+          <div className="storefront__info">
+            <p className="storefront__kicker">Your store</p>
+            <h1>{store.name}</h1>
+            <p className="storefront__addr">
+              <Icon name="mapPin" size={15} /> {store.address}
+            </p>
+            <p className="storefront__addr">
+              <Icon name="mail" size={15} /> {store.email}
+            </p>
+          </div>
 
-      <section className="grid grid--3">
-        <div className="card card--center">
-          <p className="stat__label">Average rating</p>
-          <p className="big-number">{formatRating(summary.average_rating)}</p>
-          <StarRating value={summary.average_rating || 0} size={22} />
-        </div>
-        <StatCard icon="users" label="Total ratings" value={summary.total_ratings} tone="indigo" hint="One per customer" />
-        <div className="card">
-          <p className="stat__label">Rating breakdown</p>
-          <ul className="distribution">
+          <div className="storefront__score">
+            <span className="storefront__num">{formatRating(summary.average_rating)}</span>
+            <div>
+              <StarRating value={summary.average_rating || 0} size={20} />
+              <p className="muted small">
+                {summary.total_ratings
+                  ? `Average of ${summary.total_ratings} rating${summary.total_ratings === 1 ? '' : 's'}`
+                  : 'No ratings yet'}
+              </p>
+            </div>
+          </div>
+
+          <ul className="distribution storefront__dist" aria-label="Ratings by number of stars">
             {summary.distribution.map((d) => (
               <li key={d.stars}>
-                <span>{d.stars}★</span>
+                <span>
+                  {d.stars} <Icon name="star" size={11} filled className="star-inline" />
+                </span>
                 <div className="bar">
                   <div className="bar__fill bar__fill--amber" style={{ width: `${(d.count / maxCount) * 100}%` }} />
                 </div>
@@ -96,7 +106,8 @@ export default function OwnerDashboard() {
 
       <div className="card card--flush">
         <div className="card__head">
-          <h2 className="card__title">Customers who rated your store</h2>
+          <h2>Who rated your store</h2>
+          <p className="muted small">Select a column heading to sort.</p>
         </div>
         <DataTable
           columns={COLUMNS}
@@ -106,7 +117,7 @@ export default function OwnerDashboard() {
           onSort={toggleSort}
           loading={loading}
           emptyTitle="No ratings yet"
-          emptyText="When customers rate your store, they'll show up here."
+          emptyText="When customers rate your store, they'll show up here with their rating."
         />
       </div>
     </div>

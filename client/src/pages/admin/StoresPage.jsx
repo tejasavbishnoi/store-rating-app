@@ -7,6 +7,7 @@ import StarRating from '../../components/StarRating';
 import Icon from '../../components/Icon';
 import { formatRating } from '../../utils/format';
 import FilterBar from './FilterBar';
+import Awning from '../../components/Awning';
 import AddStoreModal from './AddStoreModal';
 
 const FILTERS = [
@@ -16,7 +17,17 @@ const FILTERS = [
 ];
 
 const COLUMNS = [
-  { key: 'name', label: 'Name', sortable: true, render: (s) => <span className="cell-strong">{s.name}</span> },
+  {
+    key: 'name',
+    label: 'Name',
+    sortable: true,
+    render: (s) => (
+      <span className="name-cell">
+        <Awning id={s.id} name={s.name} size="xs" />
+        <span className="cell-strong">{s.name}</span>
+      </span>
+    ),
+  },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'address', label: 'Address', sortable: true, render: (s) => <span className="cell-clip" title={s.address}>{s.address}</span> },
   { key: 'owner', label: 'Owner', sortable: true, render: (s) => s.owner_name || <span className="muted small">Unassigned</span> },
@@ -45,7 +56,7 @@ export default function StoresPage() {
       <header className="page__header">
         <div>
           <h1>Stores</h1>
-          <p className="muted">All registered stores with their average rating.</p>
+          <p className="page__sub">Every store on the platform, with its owner and average rating.</p>
         </div>
         <button type="button" className="btn btn--primary" onClick={() => setAdding(true)}>
           <Icon name="plus" size={16} /> Add store

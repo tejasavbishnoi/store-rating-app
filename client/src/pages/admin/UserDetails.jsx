@@ -6,6 +6,7 @@ import { EmptyState, RoleBadge, Spinner } from '../../components/Feedback';
 import Icon from '../../components/Icon';
 import StarRating from '../../components/StarRating';
 import { formatDate, formatRating, initials } from '../../utils/format';
+import Awning from '../../components/Awning';
 
 export default function UserDetails() {
   const { id } = useParams();
@@ -50,12 +51,6 @@ export default function UserDetails() {
               <dd>{user.address}</dd>
             </div>
             <div>
-              <dt>Role</dt>
-              <dd>
-                <RoleBadge role={user.role} />
-              </dd>
-            </div>
-            <div>
               <dt>Member since</dt>
               <dd>{formatDate(user.created_at)}</dd>
             </div>
@@ -69,10 +64,11 @@ export default function UserDetails() {
 
           {user.role === 'OWNER' && (
             <div className="owner-box">
-              <h2 className="card__title">Store &amp; rating</h2>
+              <h2 className="card__title">Their store</h2>
               {user.store_id ? (
                 <div className="owner-box__body">
-                  <div>
+                  <Awning id={user.store_id} name={user.store_name} size="sm" />
+                  <div className="owner-box__info">
                     <p className="cell-strong">{user.store_name}</p>
                     <p className="muted small">{user.store_address}</p>
                   </div>

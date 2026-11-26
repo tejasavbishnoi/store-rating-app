@@ -54,5 +54,5 @@ export function useListQuery(fetcher, { initialFilters = {}, initialSort = { sor
 
   const hasFilters = Object.values(filters).some((v) => v !== '' && v !== undefined);
 
-  return { ...state, filters, updateFilter, resetFilters, hasFilters, sort, toggleSort, page, setPage, reload, patchRow };
+  return { ...state, filters, updateFilter, resetFilters, hasFilters, sort, setSort, toggleSort, page, setPage, reload, patchRow };
 }

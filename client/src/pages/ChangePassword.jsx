@@ -42,7 +42,7 @@ export default function ChangePassword() {
       <header className="page__header">
         <div>
           <h1>Change password</h1>
-          <p className="muted">Use 8–16 characters with at least one uppercase letter and one special character.</p>
+          <p className="page__sub">Use 8–16 characters with at least one uppercase letter and one special character.</p>
         </div>
       </header>
       <form className="card form" onSubmit={handleSubmit} noValidate>

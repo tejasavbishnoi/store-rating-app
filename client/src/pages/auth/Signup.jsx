@@ -47,7 +47,7 @@ export default function Signup() {
   const field = (name) => ({ name, value: values[name], onChange: handleChange, onBlur: handleBlur, error: errors[name] });
 
   return (
-    <AuthLayout title="Create your account" subtitle="Sign up to browse and rate stores.">
+    <AuthLayout title="Create your account" subtitle="It takes a minute. You can start rating stores right after.">
       <form className="form" onSubmit={handleSubmit} noValidate>
         {formError && <div className="alert alert--error">{formError}</div>}
         <FormField label="Full name" autoComplete="name" counter={{ min: LIMITS.nameMin, max: LIMITS.nameMax }} {...field('name')} />
@@ -56,7 +56,7 @@ export default function Signup() {
         <PasswordField label="Password" autoComplete="new-password" showRules {...field('password')} />
         <PasswordField label="Confirm password" autoComplete="new-password" {...field('confirmPassword')} />
         <button type="submit" className="btn btn--primary btn--block" disabled={submitting}>
-          {submitting ? 'Creating account…' : 'Sign up'}
+          {submitting ? 'Creating account…' : 'Create account'}
         </button>
       </form>
       <p className="auth__switch">
