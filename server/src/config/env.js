@@ -11,9 +11,12 @@ if (missing.length) {
 export const env = {
   port: Number(process.env.PORT) || 5001,
   nodeEnv: process.env.NODE_ENV || 'development',
-  clientUrls: (process.env.CLIENT_URL || 'http://localhost:5173')
-    .split(',')
-    .map((url) => url.trim())
+  clientUrls: [
+    ...(process.env.CLIENT_URL || 'http://localhost:5173').split(','),
+    // Render sets this to the service's public URL (same-origin requests in production)
+    process.env.RENDER_EXTERNAL_URL || '',
+  ]
+    .map((url) => url.trim().replace(/\/$/, ''))
     .filter(Boolean),
   databaseUrl: process.env.DATABASE_URL,
   databaseSsl: process.env.DATABASE_SSL === 'true',

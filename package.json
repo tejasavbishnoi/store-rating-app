@@ -7,6 +7,8 @@
     "db:setup": "npm run db:setup --prefix server",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
-    "build": "npm run build --prefix client"
+    "build": "npm run build --prefix client",
+    "render:build": "npm install --prefix server --omit=dev && npm install --prefix client --include=dev && npm run build --prefix client",
+    "render:start": "npm run db:migrate --prefix server && node server/src/db/seed.js --if-empty && npm start --prefix server"
   }
 }

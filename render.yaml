@@ -1,0 +1,32 @@
+# One-click deploy on Render: Dashboard → New → Blueprint → pick this repo.
+# Creates a free PostgreSQL database and one web service that serves
+# both the API (/api) and the built React app.
+databases:
+  - name: storerate-db
+    plan: free
+    databaseName: store_rating
+    user: storerate
+
+services:
+  - type: web
+    name: storerate
+    runtime: node
+    plan: free
+    buildCommand: npm run render:build
+    startCommand: npm run render:start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: storerate-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: 'false'
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d

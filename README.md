@@ -258,16 +258,17 @@ See **[docs/API.md](docs/API.md)** for parameters, sortable fields and response 
 
 ## Deployment
 
-A free setup that works well:
+The repo includes a [`render.yaml`](render.yaml) blueprint, so the whole app deploys to [Render](https://render.com) for free in one step:
 
-1. **Database:** create a Postgres database on [Neon](https://neon.tech) and copy the connection string.
-2. **API:** deploy `server/` to [Render](https://render.com) as a Web Service.
-   - Build: `npm install` · Start: `npm start`
-   - Env: `DATABASE_URL`, `DATABASE_SSL=true`, `JWT_SECRET`, `NODE_ENV=production`, `CLIENT_URL=https://<your-app>.vercel.app`
-   - Run `npm run db:setup` once from the Render shell to create tables and seed data.
-3. **Frontend:** deploy `client/` to [Vercel](https://vercel.com) (framework: Vite).
-   - Env: `VITE_API_URL=https://<your-api>.onrender.com/api`
-   - Add a rewrite so client-side routes work on refresh: `vercel.json` → `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }` (already included).
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/tejasavbishnoi/store-rating-app)
+
+It creates:
+- a **PostgreSQL** database, and
+- one **web service** that runs the Express API and also serves the built React app, so everything lives on a single URL with no CORS setup.
+
+On every start it applies the schema, and on the first start it loads the demo data. Real data is never wiped. `JWT_SECRET` is generated automatically.
+
+> Free Render services sleep after 15 minutes without traffic, so the first request can take about 50 seconds to wake the server.
 
 ---
 

@@ -1,6 +1,10 @@
 /**
  * Seeds demo data. WARNING: wipes users, stores and ratings first.
  * Every demo account uses a password that satisfies the form rules.
+ *
+ *   node src/db/seed.js             → reset + seed
+ *   node src/db/seed.js --if-empty  → seed only when there are no users yet
+ *                                     (used on deploy, so real data is never wiped)
  */
 import bcrypt from 'bcryptjs';
 import { pool, withTransaction } from '../config/db.js';
@@ -55,6 +59,14 @@ const ratings = [
 ];
 
 async function seed() {
+  if (process.argv.includes('--if-empty')) {
+    const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM users');
+    if (rows[0].count > 0) {
+      console.log('✔ Database already has data — skipping seed');
+      return;
+    }
+  }
+
   const hashes = {};
   for (const [role, pwd] of Object.entries(PASSWORD)) {
     hashes[role] = await bcrypt.hash(pwd, 10);
