@@ -1,0 +1,12 @@
+{
+  "name": "store-rating-app",
+  "private": true,
+  "description": "StoreRate — full-stack store rating platform (React + Express + PostgreSQL)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "db:setup": "npm run db:setup --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client"
+  }
+}
