@@ -13,7 +13,7 @@ Users rate stores from 1 to 5 · Store owners track their reputation · Admins m
 ![JWT](https://img.shields.io/badge/Auth-JWT-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Admin dashboard](docs/screenshots/admin-dashboard.png)
+![Admin dashboard](docs/screenshots/admin-dashboard-v2.png)
 
 </div>
 
@@ -88,13 +88,13 @@ The forms give live feedback: character counters, a password-rules checklist, an
 
 | Login (one-click demo accounts) | Shopper — browse & rate stores |
 | --- | --- |
-| ![Login](docs/screenshots/login.png) | ![User stores](docs/screenshots/user-stores.png) |
+| ![Login](docs/screenshots/login-v2.png) | ![User stores](docs/screenshots/user-stores-v2.png) |
 | **Rating a store** | **Store owner dashboard** |
-| ![Rate](docs/screenshots/rate-modal.png) | ![Owner](docs/screenshots/owner-dashboard.png) |
+| ![Rate](docs/screenshots/rate-modal-v2.png) | ![Owner](docs/screenshots/owner-dashboard-v2.png) |
 | **Admin — users (filter, sort, paginate)** | **Admin — stores** |
-| ![Users](docs/screenshots/admin-users.png) | ![Stores](docs/screenshots/admin-stores.png) |
+| ![Users](docs/screenshots/admin-users-v2.png) | ![Stores](docs/screenshots/admin-stores-v2.png) |
 | **Admin — store owner details** | **Mobile** |
-| ![User detail](docs/screenshots/admin-user-detail.png) | <img src="docs/screenshots/mobile-stores.png" width="300" alt="Mobile store list" /> |
+| ![User detail](docs/screenshots/admin-user-detail-v2.png) | <img src="docs/screenshots/mobile-stores-v2.png" width="300" alt="Mobile store list" /> |
 
 ## Getting started
 
